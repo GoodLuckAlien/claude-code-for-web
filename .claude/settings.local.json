@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(SDK_BIN=:*)",
+      "Bash(/bin/bash:*)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(\"$SDK_BIN\" --version)",
+      "Bash(node:*)",
+      "Bash(curl:*)",
+      "Bash(lsof:*)",
+      "Bash(kill:*)",
+      "Bash(nvm ls)",
+      "Bash(export NVM_DIR=\"$HOME/.nvm\")",
+      "Bash(source:*)",
+      "Bash(nvm use:*)",
+      "Bash(nvm which:*)",
+      "WebSearch"
+    ]
+  }
+}

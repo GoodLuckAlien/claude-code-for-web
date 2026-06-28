@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>claude code for web — 浏览器端 Claude Code</title>
+  <link rel="stylesheet" href="/vendor/hljs-github-dark.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ==================== Sidebar ==================== -->
+    <aside class="sidebar">
+      <button class="sidebar-toggle" id="sidebarToggle" title="折叠侧栏" aria-label="折叠侧栏">≡</button>
+
+      <div class="brand">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">claude code for web</span>
+      </div>
+
+      <button class="new-chat-btn" disabled>+ 新建会话</button>
+
+      <nav class="side-nav">
+        <a class="side-nav-item active">对话</a>
+        <a class="side-nav-item">工具</a>
+        <a class="side-nav-item">MCP</a>
+      </nav>
+
+      <div class="session-panel">
+        <div class="session-panel-title">当前会话</div>
+        <div class="session-row">
+          <span class="session-label">工作目录</span>
+          <span id="sessionCwd" class="session-value">—</span>
+        </div>
+        <div class="session-row">
+          <span class="session-label">模型</span>
+          <span id="sessionModel" class="session-value">—</span>
+        </div>
+        <div class="session-row">
+          <span class="session-label">工具</span>
+          <span id="sessionTools" class="session-value">0 个</span>
+        </div>
+        <div class="session-row" id="sessionMcpRow" hidden>
+          <span class="session-label">MCP</span>
+          <span id="sessionMcp" class="session-value">—</span>
+        </div>
+        <div class="session-status">
+          <span id="statusDot" class="status-dot status-dot--connecting"></span>
+          <span id="meta" class="meta-inline">连接中…</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">v1 · single-session</div>
+    </aside>
+
+    <!-- ==================== Main ==================== -->
+    <section class="main">
+      <header class="main-topbar">
+        <div class="model-selector">
+          <span class="model-dot"></span>
+          <span id="topbarModel">Claude Code</span>
+        </div>
+        <div class="main-topbar-actions">
+          <button class="icon-btn" id="clearBtn" title="清空对话" aria-label="清空对话">🗑</button>
+        </div>
+      </header>
+
+      <main id="log" class="log">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark">C</div>
+          <h1 class="welcome-title">claude code for web</h1>
+          <p class="welcome-sub">让 Claude Code 跑在你的浏览器里</p>
+          <div class="welcome-grid">
+            <button class="suggest-card" data-prompt="帮我看看当前目录的项目结构">📁 看看项目结构</button>
+            <button class="suggest-card" data-prompt="解释这段代码做了什么">💡 解释一段代码</button>
+            <button class="suggest-card" data-prompt="帮我写一个函数">⚡ 写一个函数</button>
+            <button class="suggest-card" data-prompt="搜索文件里的 TODO">🔍 搜索 TODO</button>
+          </div>
+        </div>
+      </main>
+
+      <div class="permissions" id="permissions"></div>
+
+      <footer class="composer">
+        <div class="composer-inner">
+          <textarea id="input" placeholder="给 Claude Code 发消息…  (Enter 发送 · Shift+Enter 换行)" rows="1"></textarea>
+          <div class="composer-actions">
+            <button id="stop" class="btn btn-icon" disabled aria-label="停止">▣</button>
+            <button id="send" class="btn btn-primary btn-icon" aria-label="发送">➤</button>
+          </div>
+        </div>
+        <div class="composer-hint">Enter 发送 · Shift+Enter 换行 · 模型生成中可点 ▣ 停止</div>
+      </footer>
+    </section>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+  </div>
+
+  <script src="/vendor/hljs.min.js"></script>
+  <script src="/vendor/marked.umd.min.js"></script>
+  <script src="/vendor/purify.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
